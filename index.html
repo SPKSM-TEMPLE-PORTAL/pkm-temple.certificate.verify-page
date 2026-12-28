@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="ta">
 <head>
   <meta charset="UTF-8">
@@ -97,58 +97,14 @@
 
     .body{padding:18px 16px;}
 
-    .page-note{
-      background:var(--gold-soft);
-      border:1px solid var(--gold-bd);
-      color:var(--amber);
-      border-radius:10px;
-      padding:9px 12px;
-      font-size:11.8px;
-      font-weight:600;
-      margin-bottom:14px;
-      line-height:1.45;
-      text-align:center;
-    }
-
-    .search-box{
-      display:flex;
-      gap:8px;
-      margin-bottom:14px;
-      flex-wrap:wrap;
-    }
-    .search-box input{
-      flex:1;
-      min-width:200px;
-      padding:11px 12px;
-      border:1.5px solid #cbd5e1;
-      border-radius:10px;
-      font-size:13.8px;
-      font-weight:700;
-      color:var(--navy);
-      font-family:'Noto Sans Tamil',sans-serif;
-      outline:none;
-      text-transform:uppercase;
-      background:#f8fafc;
-    }
-    .search-box input::placeholder{
-      text-transform:none;
-      font-weight:500;
-      color:#7c879d;
-      font-size:12.6px;
-    }
-    .search-box input:focus{
-      border-color:var(--green);
-      background:#ffffff;
-      box-shadow:0 0 0 3px rgba(19,122,59,0.12);
-    }
     .btn{
-      padding:11px 18px;
-      border:none;
-      border-radius:10px;
-      background:linear-gradient(135deg,var(--green-dark),var(--green));
-      color:#ffffff;
+      padding:8px 14px;
+      border:1.5px solid #cbd5e1;
+      border-radius:9px;
+      background:#ffffff;
+      color:var(--navy);
       font-weight:800;
-      font-size:13px;
+      font-size:12px;
       cursor:pointer;
       font-family:'Noto Sans Tamil',sans-serif;
       display:inline-flex;
@@ -157,14 +113,7 @@
       gap:6px;
       white-space:nowrap;
     }
-    .btn:hover{filter:brightness(1.06);}
-    .btn-outline{
-      background:#ffffff;
-      color:var(--navy);
-      border:1.5px solid #cbd5e1;
-      padding:8px 14px;
-      font-size:12px;
-    }
+    .btn:hover{background:#f8fafc;}
 
     .status-card{
       border-radius:13px;
@@ -174,8 +123,9 @@
       display:none;
     }
     .status-card.ok{display:block; border-color:var(--green-bd); background:#ffffff;}
-    .status-card.loading{display:block; border-color:#cbd5e1; background:#f8fafc; padding:18px; text-align:center;}
-    .status-card.err{display:block; border-color:var(--red-bd); background:var(--red-bg); padding:16px; text-align:center;}
+    .status-card.loading{display:block; border-color:#cbd5e1; background:#f8fafc; padding:24px 18px; text-align:center;}
+    .status-card.err{display:block; border-color:var(--red-bd); background:var(--red-bg); padding:20px 16px; text-align:center;}
+    .status-card.info{display:block; border-color:var(--gold-bd); background:var(--gold-soft); padding:22px 16px; text-align:center;}
 
     .verified-banner{
       background:linear-gradient(135deg,#ecfdf5 0%,#dcfce7 100%);
@@ -211,8 +161,8 @@
     }
 
     .spinner{
-      width:30px;
-      height:30px;
+      width:32px;
+      height:32px;
       border:3px solid #cbd5e1;
       border-top-color:var(--green-dark);
       border-radius:50%;
@@ -233,11 +183,29 @@
       font-weight:800;
       margin-bottom:9px;
     }
+    .info-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:5px 12px;
+      border-radius:20px;
+      background:var(--amber);
+      color:#ffffff;
+      font-size:12px;
+      font-weight:800;
+      margin-bottom:9px;
+    }
     .err-msg{
       color:#991b1b;
       font-size:12.8px;
       font-weight:700;
       line-height:1.5;
+    }
+    .info-msg{
+      color:var(--amber);
+      font-size:12.8px;
+      font-weight:700;
+      line-height:1.55;
     }
 
     .detail-table{
@@ -386,7 +354,6 @@
       .hdr{padding:16px 12px;}
       .hdr h1{font-size:14.8px;}
       .body{padding:14px 11px;}
-      .search-box button{width:100%;}
       .detail-table th, .detail-table td{
         display:block;
         width:100%;
@@ -411,7 +378,7 @@
     @media print{
       body{background:#ffffff; padding:0;}
       .wrap{box-shadow:none; border:1.5px solid var(--gold); max-width:100%;}
-      .page-note, .search-box, .btn-outline, .privacy-note{display:none !important;}
+      .btn, .privacy-note{display:none !important;}
     }
   </style>
 </head>
@@ -425,15 +392,6 @@
     </div>
 
     <div class="body">
-      <div class="page-note">
-        இது <b>பொருள் நன்கொடை &amp; நன்றிச் சான்றிதழ் (CERT-)</b> சரிபார்ப்புப் பக்கம் மட்டுமே. பண ரசீதுகளைத் தனி ரசீது சரிபார்ப்புப் பக்கத்தில் பார்க்கவும்.
-      </div>
-
-      <div class="search-box">
-        <input type="text" id="certInput" placeholder="சான்றிதழ் எண் (எ.கா: CERT-2612-001)" onkeydown="if(event.key==='Enter') runVerify()">
-        <button type="button" class="btn" onclick="runVerify()">சரிபார்</button>
-      </div>
-
       <div id="statusCard" class="status-card"></div>
 
       <div class="privacy-note">
@@ -447,7 +405,6 @@
   </div>
 
   <script>
-    // உங்கள் Apps Script Web App Deployment URL (/exec) இணைப்பைக் கீழே ஒட்டவும்:
     const SCRIPT_VERIFY_URL = "https://script.google.com/macros/s/AKfycbyU0HeXaHRyC2OlGBvfMr5NUsMmB_9mg3VUZVWKwFnclfYtVYQcPwCWr-egjuwqUJNDXg/exec";
 
     let activeTimer = null;
@@ -527,6 +484,12 @@
       const card = document.getElementById("statusCard");
       card.className = "status-card loading";
       card.innerHTML = `<div class="spinner"></div><div style="font-weight:700;color:#0f2147;font-size:13px;">சான்றிதழ் தரவுத்தளத்தில் சரிபார்க்கப்படுகிறது...</div>`;
+    }
+
+    function showInfo(badgeTxt, msgTxt){
+      const card = document.getElementById("statusCard");
+      card.className = "status-card info";
+      card.innerHTML = `<div class="info-badge">${esc(badgeTxt)}</div><div class="info-msg">${esc(msgTxt)}</div>`;
     }
 
     function showError(badgeTxt, msgTxt){
@@ -619,7 +582,7 @@
 
         <div class="result-footer">
           <div class="verify-time">சரிபார்க்கப்பட்ட நேரம்: <b>${esc(verifiedAt)} (IST)</b></div>
-          <button type="button" class="btn btn-outline" onclick="window.print()">அச்சிடு / சேமி</button>
+          <button type="button" class="btn" onclick="window.print()">அச்சிடு / சேமி</button>
         </div>
       `;
     }
@@ -636,15 +599,11 @@
     function verifyCertificate(certId){
       const cleanId = String(certId || "").trim().toUpperCase();
       if(!cleanId){
-        showError("சான்றிதழ் எண் தேவை", "சான்றிதழ் எண்ணை (எ.கா: CERT-2612-001) உள்ளிட்டுச் சரிபார்க்கவும்.");
+        showInfo("QR குறியீட்டை ஸ்கேன் செய்யவும்", "சான்றிதழில் உள்ள அதிகாரப்பூர்வ QR குறியீட்டை ஸ்கேன் செய்து இந்தச் சான்றிதழைச் சரிபார்க்கவும்.");
         return;
       }
       if(!/^CERT-/i.test(cleanId)){
-        showError("தவறான ஆவண எண்", "இந்தப் பக்கத்தில் பொருள் சான்றிதழ் எண்கள் (CERT-...) மட்டுமே சரிபார்க்க முடியும். பண ரசீதுகளுக்குத் தனி ரசீது சரிபார்ப்புப் பக்கத்தைப் பயன்படுத்தவும்.");
-        return;
-      }
-      if(SCRIPT_VERIFY_URL.indexOf("YOUR_DEPLOYMENT_ID") !== -1){
-        showError("அமைப்பு முழுமையடையவில்லை", "SCRIPT_VERIFY_URL-இல் உங்கள் Apps Script /exec இணைப்பைப் பொருத்தவும்.");
+        showError("தவறான ஆவண எண்", "இந்தப் பக்கத்தில் பொருள் சான்றிதழ்கள் (CERT-) மட்டுமே சரிபார்க்க முடியும்.");
         return;
       }
 
@@ -661,7 +620,7 @@
 
       activeTimer = setTimeout(function(){
         cleanupRequest();
-        showError("தொடர்பு கிடைக்கவில்லை", "சேவையகம் பதிலளிக்கவில்லை. Apps Script deployment-இல் 'Who has access: Anyone' என உள்ளதா எனச் சரிபார்க்கவும்.");
+        showError("தொடர்பு கிடைக்கவில்லை", "சேவையகம் பதிலளிக்கவில்லை. சிறிது நேரம் கழித்து மீண்டும் QR குறியீட்டை ஸ்கேன் செய்யவும்.");
       }, 15000);
 
       const s = document.createElement("script");
@@ -674,22 +633,10 @@
       document.body.appendChild(s);
     }
 
-    function runVerify(){
-      const val = document.getElementById("certInput").value.trim().toUpperCase();
-      if(!val) return;
-      document.getElementById("certInput").value = val;
-      const nextUrl = `${window.location.pathname}?type=cert&id=${encodeURIComponent(val)}`;
-      window.history.replaceState({}, "", nextUrl);
-      verifyCertificate(val);
-    }
-
     window.addEventListener("DOMContentLoaded", function(){
       const p = new URLSearchParams(window.location.search);
       const id = (p.get("id") || "").trim().toUpperCase();
-      if(id){
-        document.getElementById("certInput").value = id;
-        verifyCertificate(id);
-      }
+      verifyCertificate(id);
     });
   </script>
 </body>
