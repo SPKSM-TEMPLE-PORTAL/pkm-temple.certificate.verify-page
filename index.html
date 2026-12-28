@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>பொருள் சான்றிதழ் சரிபார்ப்பு — ஸ்ரீ பூவாடைக்காரியம்மன் திருக்கோவில்</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --maroon:#7a0c18;
+      --navy:#0f2147;
+      --gold:#b88e35;
+      --gold-light:#fef08a;
+      --gold-soft:#fbf6ea;
+      --gold-bd:#e5d3a4;
+      --green:#137a3b;
+      --green-dark:#0b4d2c;
+      --green-bg:#eefaf2;
+      --green-bd:#9ad9b2;
+      --purple:#5b21b6;
+      --purple-bg:#f5f3ff;
+      --purple-bd:#c4b5fd;
+      --indigo:#312e81;
+      --indigo-bg:#eef2ff;
+      --indigo-bd:#c7d2fe;
+      --amber:#92400e;
+      --amber-bg:#fef3c7;
+      --amber-bd:#f59e0b;
+      --red:#b91c1c;
+      --red-bg:#fef2f2;
+      --red-bd:#fecaca;
+      --bg:#f2f5fa;
+      --text:#162038;
+      --muted:#5f6c85;
+      --border:#dce4ef;
+    }
+
+    *{box-sizing:border-box; margin:0; padding:0;}
+    body{
+      font-family:'Noto Sans Tamil',system-ui,-apple-system,Arial,sans-serif;
+      background:linear-gradient(180deg,#eef3f8 0%,#f7f5ee 100%);
+      color:var(--text);
+      padding:18px 12px 32px;
+      min-height:100vh;
+    }
+
+    .wrap{
+      max-width:650px;
+      margin:0 auto;
+      background:#ffffff;
+      border-radius:16px;
+      overflow:hidden;
+      border:2px solid var(--gold);
+      box-shadow:0 14px 36px rgba(15,33,71,0.12);
+    }
+
+    .hdr{
+      background:linear-gradient(135deg,var(--maroon) 0%,var(--navy) 100%);
+      color:#ffffff;
+      padding:20px 18px 18px;
+      text-align:center;
+      border-bottom:4px solid var(--gold);
+    }
+    .hdr-logo{
+      width:58px;
+      height:58px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2.5px solid var(--gold-light);
+      background:#ffffff;
+      margin-bottom:8px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.28);
+    }
+    .hdr-tag{
+      display:inline-block;
+      background:rgba(254,240,138,0.16);
+      border:1px solid rgba(254,240,138,0.45);
+      color:var(--gold-light);
+      font-size:11px;
+      font-weight:700;
+      padding:2.5px 11px;
+      border-radius:20px;
+      margin-bottom:7px;
+    }
+    .hdr h1{
+      font-size:16.5px;
+      font-weight:800;
+      line-height:1.45;
+    }
+    .hdr p{
+      font-size:11.6px;
+      color:var(--gold-light);
+      margin-top:4px;
+      font-weight:600;
+      line-height:1.4;
+    }
+
+    .body{padding:18px 16px;}
+
+    .page-note{
+      background:var(--gold-soft);
+      border:1px solid var(--gold-bd);
+      color:var(--amber);
+      border-radius:10px;
+      padding:9px 12px;
+      font-size:11.8px;
+      font-weight:600;
+      margin-bottom:14px;
+      line-height:1.45;
+      text-align:center;
+    }
+
+    .search-box{
+      display:flex;
+      gap:8px;
+      margin-bottom:14px;
+      flex-wrap:wrap;
+    }
+    .search-box input{
+      flex:1;
+      min-width:200px;
+      padding:11px 12px;
+      border:1.5px solid #cbd5e1;
+      border-radius:10px;
+      font-size:13.8px;
+      font-weight:700;
+      color:var(--navy);
+      font-family:'Noto Sans Tamil',sans-serif;
+      outline:none;
+      text-transform:uppercase;
+      background:#f8fafc;
+    }
+    .search-box input::placeholder{
+      text-transform:none;
+      font-weight:500;
+      color:#7c879d;
+      font-size:12.6px;
+    }
+    .search-box input:focus{
+      border-color:var(--green);
+      background:#ffffff;
+      box-shadow:0 0 0 3px rgba(19,122,59,0.12);
+    }
+    .btn{
+      padding:11px 18px;
+      border:none;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--green-dark),var(--green));
+      color:#ffffff;
+      font-weight:800;
+      font-size:13px;
+      cursor:pointer;
+      font-family:'Noto Sans Tamil',sans-serif;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      white-space:nowrap;
+    }
+    .btn:hover{filter:brightness(1.06);}
+    .btn-outline{
+      background:#ffffff;
+      color:var(--navy);
+      border:1.5px solid #cbd5e1;
+      padding:8px 14px;
+      font-size:12px;
+    }
+
+    .status-card{
+      border-radius:13px;
+      overflow:hidden;
+      border:1.5px solid var(--border);
+      background:#f8fafc;
+      display:none;
+    }
+    .status-card.ok{display:block; border-color:var(--green-bd); background:#ffffff;}
+    .status-card.loading{display:block; border-color:#cbd5e1; background:#f8fafc; padding:18px; text-align:center;}
+    .status-card.err{display:block; border-color:var(--red-bd); background:var(--red-bg); padding:16px; text-align:center;}
+
+    .verified-banner{
+      background:linear-gradient(135deg,#ecfdf5 0%,#dcfce7 100%);
+      border-bottom:1.5px solid var(--green-bd);
+      padding:14px 15px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .tick-circle{
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      background:#16a34a;
+      color:#ffffff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+      box-shadow:0 4px 10px rgba(22,163,74,0.28);
+    }
+    .verified-title{
+      font-size:14px;
+      font-weight:800;
+      color:var(--green-dark);
+      line-height:1.3;
+    }
+    .verified-sub{
+      font-size:11.4px;
+      color:#166534;
+      font-weight:600;
+      margin-top:2px;
+    }
+
+    .spinner{
+      width:30px;
+      height:30px;
+      border:3px solid #cbd5e1;
+      border-top-color:var(--green-dark);
+      border-radius:50%;
+      margin:0 auto 10px;
+      animation:spin .8s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(360deg);}}
+
+    .err-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:5px 12px;
+      border-radius:20px;
+      background:var(--red);
+      color:#ffffff;
+      font-size:12px;
+      font-weight:800;
+      margin-bottom:9px;
+    }
+    .err-msg{
+      color:#991b1b;
+      font-size:12.8px;
+      font-weight:700;
+      line-height:1.5;
+    }
+
+    .detail-table{
+      width:100%;
+      border-collapse:collapse;
+    }
+    .detail-table tr{
+      border-bottom:1px solid #e5ebf3;
+    }
+    .detail-table tr:last-child{border-bottom:none;}
+    .detail-table th{
+      width:39%;
+      text-align:left;
+      padding:10px 12px;
+      font-size:12px;
+      font-weight:700;
+      color:var(--muted);
+      background:#faf7ef;
+      vertical-align:top;
+      border-right:1px solid #efe7cf;
+    }
+    .detail-table td{
+      padding:10px 12px;
+      font-size:12.8px;
+      font-weight:700;
+      color:var(--navy);
+      background:#ffffff;
+      vertical-align:top;
+      word-break:break-word;
+      overflow-wrap:anywhere;
+      line-height:1.45;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:4px;
+      padding:3px 9px;
+      border-radius:7px;
+      font-size:12px;
+      font-weight:800;
+      line-height:1.35;
+      white-space:normal;
+      word-break:break-word;
+      max-width:100%;
+    }
+    .pill-cert{background:var(--purple-bg); color:var(--purple); border:1px solid var(--purple-bd); font-variant-numeric:tabular-nums;}
+    .pill-title{background:var(--indigo-bg); color:var(--indigo); border:1px solid var(--indigo-bd);}
+    .pill-fy{background:var(--gold-soft); color:var(--amber); border:1px solid var(--gold-bd);}
+    .pill-place{background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-bd);}
+    .pill-cat{background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe;}
+    .pill-item{background:#ecfdf5; color:#065f46; border:1px solid #6ee7b7;}
+
+    .multi-list{
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      margin:0;
+      padding:0;
+    }
+    .multi-list li{
+      display:flex;
+      align-items:flex-start;
+      gap:7px;
+      background:#f8fafc;
+      border:1px solid #e2e8f0;
+      border-radius:7px;
+      padding:6px 8px;
+      font-size:12.3px;
+      color:var(--navy);
+    }
+    .multi-list li .num{
+      min-width:20px;
+      height:20px;
+      border-radius:5px;
+      background:var(--gold-soft);
+      color:var(--amber);
+      border:1px solid var(--gold-bd);
+      font-size:10.5px;
+      font-weight:800;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+    }
+    .multi-list.items-style li{
+      background:#ecfdf5;
+      border-color:#a7f3d0;
+      color:#065f46;
+    }
+    .multi-list.items-style li .num{
+      background:#065f46;
+      color:#ffffff;
+      border-color:#065f46;
+    }
+
+    .auth-box{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      background:var(--green-bg);
+      border:1px solid var(--green-bd);
+      color:var(--green-dark);
+      border-radius:8px;
+      padding:5px 10px;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .result-footer{
+      background:#f8fafc;
+      border-top:1px solid var(--border);
+      padding:11px 14px;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .verify-time{
+      font-size:11px;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .privacy-note{
+      margin-top:12px;
+      font-size:10.8px;
+      color:var(--muted);
+      text-align:center;
+      line-height:1.45;
+    }
+
+    .foot{
+      text-align:center;
+      padding:12px 14px;
+      font-size:11px;
+      color:var(--muted);
+      background:#fafbfd;
+      border-top:1px solid var(--border);
+      line-height:1.5;
+    }
+
+    @media (max-width:520px){
+      body{padding:10px 8px 24px;}
+      .hdr{padding:16px 12px;}
+      .hdr h1{font-size:14.8px;}
+      .body{padding:14px 11px;}
+      .search-box button{width:100%;}
+      .detail-table th, .detail-table td{
+        display:block;
+        width:100%;
+        border-right:none;
+      }
+      .detail-table th{
+        padding:8px 11px 3px;
+        font-size:11px;
+        background:#fcfaf3;
+      }
+      .detail-table td{
+        padding:3px 11px 10px;
+        font-size:12.6px;
+      }
+      .result-footer{
+        flex-direction:column;
+        align-items:stretch;
+        text-align:center;
+      }
+    }
+
+    @media print{
+      body{background:#ffffff; padding:0;}
+      .wrap{box-shadow:none; border:1.5px solid var(--gold); max-width:100%;}
+      .page-note, .search-box, .btn-outline, .privacy-note{display:none !important;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hdr">
+      <img src="https://i.imgur.com/G8kv1gb.jpeg" alt="திருக்கோவில் சின்னம்" class="hdr-logo" onerror="this.style.display='none'">
+      <div class="hdr-tag">பொருள் சான்றிதழ் மின்-சரிபார்ப்புப் பக்கம்</div>
+      <h1>அருள்மிகு ஸ்ரீ பூவாடைக்காரியம்மன் &amp; ஸ்ரீ முனியப்பன் திருக்கோவில்</h1>
+      <p>பொ.துரிஞ்சிப்பட்டி, பாப்பிரெட்டிப்பட்டி வட்டம், தர்மபுரி மாவட்டம் – 635301</p>
+    </div>
+
+    <div class="body">
+      <div class="page-note">
+        இது <b>பொருள் நன்கொடை &amp; நன்றிச் சான்றிதழ் (CERT-)</b> சரிபார்ப்புப் பக்கம் மட்டுமே. பண ரசீதுகளைத் தனி ரசீது சரிபார்ப்புப் பக்கத்தில் பார்க்கவும்.
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="certInput" placeholder="சான்றிதழ் எண் (எ.கா: CERT-2612-001)" onkeydown="if(event.key==='Enter') runVerify()">
+        <button type="button" class="btn" onclick="runVerify()">சரிபார்</button>
+      </div>
+
+      <div id="statusCard" class="status-card"></div>
+
+      <div class="privacy-note">
+        பக்தரின் தனியுரிமைப் பாதுகாப்பிற்காக கைபேசி எண் மற்றும் மின்னஞ்சல் முகவரி இங்கே காட்டப்படவில்லை.
+      </div>
+    </div>
+
+    <div class="foot">
+      அதிகாரப்பூர்வ மின்-சான்றிதழ் சரிபார்ப்பு • திருக்கோவில் நிர்வாகம்
+    </div>
+  </div>
+
+  <script>
+    // உங்கள் Apps Script Web App Deployment URL (/exec) இணைப்பைக் கீழே ஒட்டவும்:
+    const SCRIPT_VERIFY_URL = "https://script.google.com/macros/s/AKfycbyU0HeXaHRyC2OlGBvfMr5NUsMmB_9mg3VUZVWKwFnclfYtVYQcPwCWr-egjuwqUJNDXg/exec";
+
+    let activeTimer = null;
+    let activeScript = null;
+    let activeCbName = null;
+
+    function esc(s){
+      return String(s ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#39;");
+    }
+
+    function getFyFromDmy(dateStr){
+      const m = String(dateStr || "").trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if(!m) return "";
+      const month = parseInt(m[2], 10);
+      const year = parseInt(m[3], 10);
+      if(!year || month < 1 || month > 12) return "";
+      const start = month >= 4 ? year : year - 1;
+      return `${start}-${start + 1}`;
+    }
+
+    function getNowIstString(){
+      try {
+        return new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kolkata",
+          day: "2-digit", month: "2-digit", year: "numeric",
+          hour: "2-digit", minute: "2-digit", hour12: true
+        }).format(new Date()).toUpperCase();
+      } catch(e){
+        return new Date().toLocaleString();
+      }
+    }
+
+    function getDonorCategoryAndHtml(data){
+      const sal = String(data.salutation || "").trim();
+      const rawName = String(data.donorName || "-").trim();
+
+      if(sal === "கூட்டுப் பங்களிப்பு"){
+        const parts = rawName.split(/\s*,\s*/).map(x => x.trim()).filter(Boolean);
+        if(parts.length > 1){
+          return {
+            category: "கூட்டுப் பங்களிப்பு",
+            html: `<ul class="multi-list">${parts.map((p, i) => `<li><span class="num">${i + 1}</span><span>${esc(p)}</span></li>`).join("")}</ul>`
+          };
+        }
+        return { category: "கூட்டுப் பங்களிப்பு", html: esc(rawName) };
+      }
+
+      if(sal === "குடும்பம்" || /குடும்ப/.test(rawName)){
+        return { category: "குடும்பப் பங்களிப்பு", html: esc(rawName) };
+      }
+
+      const skipSal = !sal || sal === "பொது";
+      const displayName = skipSal ? rawName : `${sal} ${rawName}`;
+      return {
+        category: sal === "திரு." ? "தனி நபர் (திரு.)" : (sal === "திருமதி." ? "தனி நபர் (திருமதி.)" : "தனி நபர் / பொது"),
+        html: esc(displayName)
+      };
+    }
+
+    function formatItemsHtml(itemName){
+      const txt = String(itemName || "-").trim();
+      if(/(?:^|,\s*)\d+\.\s+/.test(txt)){
+        const items = txt.split(/,\s*(?=\d+\.\s+)/).map(s => s.replace(/^\d+\.\s*/, "").trim()).filter(Boolean);
+        if(items.length > 1){
+          return `<ul class="multi-list items-style">${items.map((it, i) => `<li><span class="num">${i + 1}</span><span>${esc(it)}</span></li>`).join("")}</ul>`;
+        }
+      }
+      return `<span class="pill pill-item">${esc(txt)}</span>`;
+    }
+
+    function showLoading(){
+      const card = document.getElementById("statusCard");
+      card.className = "status-card loading";
+      card.innerHTML = `<div class="spinner"></div><div style="font-weight:700;color:#0f2147;font-size:13px;">சான்றிதழ் தரவுத்தளத்தில் சரிபார்க்கப்படுகிறது...</div>`;
+    }
+
+    function showError(badgeTxt, msgTxt){
+      const card = document.getElementById("statusCard");
+      card.className = "status-card err";
+      card.innerHTML = `<div class="err-badge">✕ ${esc(badgeTxt)}</div><div class="err-msg">${esc(msgTxt)}</div>`;
+    }
+
+    function renderCertificate(data){
+      const card = document.getElementById("statusCard");
+      if(!data || !data.found || (data.type && data.type !== "cert")){
+        showError("சான்றிதழ் கிடைக்கவில்லை", "கொடுக்கப்பட்ட சான்றிதழ் எண் திருக்கோவில் பதிவேட்டில் இல்லை அல்லது தவறானது.");
+        return;
+      }
+
+      const certNo = String(data.certNo || data.receiptNo || "-").trim();
+      const title = String(data.receiptTitle || "பக்திப் பங்களிப்புச் சான்றிதழ்").trim();
+      const dateStr = String(data.date || "-").trim();
+      const fyStr = getFyFromDmy(dateStr);
+      const donorInfo = getDonorCategoryAndHtml(data);
+      const addrStr = String(data.address || "-").trim();
+      const itemQty = String(data.itemQty || "-").trim();
+      const noteStr = String(data.note || "பொருளாகப் பெறப்பட்டது").trim();
+      const issuedBy = String(data.issuedBy || "திருக்கோவில் நிர்வாகம்").trim();
+      const verifiedAt = getNowIstString();
+
+      card.className = "status-card ok";
+      card.innerHTML = `
+        <div class="verified-banner">
+          <div class="tick-circle" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="verified-title">உண்மையான மின்-சான்றிதழ் (சரிபார்க்கப்பட்டது)</div>
+            <div class="verified-sub">பொருள் நன்கொடை &amp; நன்றிப் பதிவு — பண ரசீது அல்ல</div>
+          </div>
+        </div>
+
+        <table class="detail-table">
+          <tr>
+            <th>சான்றிதழ் எண்</th>
+            <td><span class="pill pill-cert">${esc(certNo)}</span></td>
+          </tr>
+          <tr>
+            <th>சான்றிதழ் தலைப்பு</th>
+            <td><span class="pill pill-title">${esc(title)}</span></td>
+          </tr>
+          <tr>
+            <th>வழங்கப்பட்ட தேதி</th>
+            <td>${esc(dateStr)}${fyStr ? ` &nbsp;<span class="pill pill-fy">நிதியாண்டு ${esc(fyStr)}</span>` : ""}</td>
+          </tr>
+          <tr>
+            <th>பங்களிப்பு வகை</th>
+            <td><span class="pill pill-cat">${esc(donorInfo.category)}</span></td>
+          </tr>
+          <tr>
+            <th>பங்களிப்பாளர் பெயர் / குழு</th>
+            <td>${donorInfo.html}</td>
+          </tr>
+          <tr>
+            <th>ஊர் / முகவரி</th>
+            <td>${addrStr && addrStr !== "-" ? `<span class="pill pill-place">${esc(addrStr)}</span>` : "-"}</td>
+          </tr>
+          <tr>
+            <th>வழங்கிய பொருள் விவரம்</th>
+            <td>${formatItemsHtml(data.itemName)}</td>
+          </tr>
+          <tr>
+            <th>அளவு / எண்ணிக்கை</th>
+            <td>${esc(itemQty)}</td>
+          </tr>
+          <tr>
+            <th>சிறப்புக் குறிப்பு</th>
+            <td>${esc(noteStr)}</td>
+          </tr>
+          <tr>
+            <th>வழங்கியவர் / அங்கீகாரம்</th>
+            <td>
+              <span class="auth-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                ${esc(issuedBy)} — திருக்கோவில் நிர்வாகம்
+              </span>
+            </td>
+          </tr>
+        </table>
+
+        <div class="result-footer">
+          <div class="verify-time">சரிபார்க்கப்பட்ட நேரம்: <b>${esc(verifiedAt)} (IST)</b></div>
+          <button type="button" class="btn btn-outline" onclick="window.print()">அச்சிடு / சேமி</button>
+        </div>
+      `;
+    }
+
+    function cleanupRequest(){
+      if(activeTimer){ clearTimeout(activeTimer); activeTimer = null; }
+      if(activeScript && activeScript.parentNode){ activeScript.parentNode.removeChild(activeScript); activeScript = null; }
+      if(activeCbName){
+        try { delete window[activeCbName]; } catch(e){ window[activeCbName] = undefined; }
+        activeCbName = null;
+      }
+    }
+
+    function verifyCertificate(certId){
+      const cleanId = String(certId || "").trim().toUpperCase();
+      if(!cleanId){
+        showError("சான்றிதழ் எண் தேவை", "சான்றிதழ் எண்ணை (எ.கா: CERT-2612-001) உள்ளிட்டுச் சரிபார்க்கவும்.");
+        return;
+      }
+      if(!/^CERT-/i.test(cleanId)){
+        showError("தவறான ஆவண எண்", "இந்தப் பக்கத்தில் பொருள் சான்றிதழ் எண்கள் (CERT-...) மட்டுமே சரிபார்க்க முடியும். பண ரசீதுகளுக்குத் தனி ரசீது சரிபார்ப்புப் பக்கத்தைப் பயன்படுத்தவும்.");
+        return;
+      }
+      if(SCRIPT_VERIFY_URL.indexOf("YOUR_DEPLOYMENT_ID") !== -1){
+        showError("அமைப்பு முழுமையடையவில்லை", "SCRIPT_VERIFY_URL-இல் உங்கள் Apps Script /exec இணைப்பைப் பொருத்தவும்.");
+        return;
+      }
+
+      cleanupRequest();
+      showLoading();
+
+      const cbName = "tmisCertVerify_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+      activeCbName = cbName;
+
+      window[cbName] = function(res){
+        cleanupRequest();
+        renderCertificate(res);
+      };
+
+      activeTimer = setTimeout(function(){
+        cleanupRequest();
+        showError("தொடர்பு கிடைக்கவில்லை", "சேவையகம் பதிலளிக்கவில்லை. Apps Script deployment-இல் 'Who has access: Anyone' என உள்ளதா எனச் சரிபார்க்கவும்.");
+      }, 15000);
+
+      const s = document.createElement("script");
+      s.src = `${SCRIPT_VERIFY_URL}?action=verify&type=cert&id=${encodeURIComponent(cleanId)}&callback=${cbName}`;
+      s.onerror = function(){
+        cleanupRequest();
+        showError("சரிபார்ப்புத் தோல்வி", "இணைய இணைப்பில் பிழை ஏற்பட்டது. மீண்டும் முயற்சிக்கவும்.");
+      };
+      activeScript = s;
+      document.body.appendChild(s);
+    }
+
+    function runVerify(){
+      const val = document.getElementById("certInput").value.trim().toUpperCase();
+      if(!val) return;
+      document.getElementById("certInput").value = val;
+      const nextUrl = `${window.location.pathname}?type=cert&id=${encodeURIComponent(val)}`;
+      window.history.replaceState({}, "", nextUrl);
+      verifyCertificate(val);
+    }
+
+    window.addEventListener("DOMContentLoaded", function(){
+      const p = new URLSearchParams(window.location.search);
+      const id = (p.get("id") || "").trim().toUpperCase();
+      if(id){
+        document.getElementById("certInput").value = id;
+        verifyCertificate(id);
+      }
+    });
+  </script>
+</body>
+</html>
